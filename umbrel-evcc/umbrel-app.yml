@@ -1,0 +1,62 @@
+manifestVersion: 1
+id: umbrel_evcc
+name: evcc
+tagline: Charge your EV with your own solar power
+icon: https://raw.githubusercontent.com/evcc-io/evcc/master/assets/public/meta/android-chrome.svg
+category: automation
+version: "0.312.1"
+port: 7070
+description: >-
+  evcc is an extensible Energy Management System that puts your surplus solar
+  power into your car instead of the grid.
+
+
+  It talks to your wallbox, inverter, battery, meters and vehicle, then decides
+  when and how fast to charge: on solar surplus only, on cheap grid hours from a
+  dynamic tariff, or on a plan such as "80% by 7am tomorrow". It keeps your home
+  battery from being drained by the car, respects your fuse limits, and logs
+  every charging session with cost, solar share and CO₂.
+
+
+  Over 100 wallboxes and hundreds of inverters, meters and vehicles are
+  supported, including SMA, Fronius, SolarEdge, Kostal, Victron, Tesla, easee,
+  go-e, KEBA, ABL, Alfen, Wallbox, Shelly, Tasmota and generic Modbus/TCP
+  devices. Charging can also be driven from MQTT or the REST API, and evcc
+  integrates with Home Assistant and openHAB.
+
+
+  There is nothing to configure before you start: open the app, set your admin
+  password, and add your devices from the browser. On first run evcc scans your
+  network and suggests devices it finds.
+
+
+  This app runs on your Umbrel's host network so that device discovery (mDNS),
+  SMA Speedwire, KEBA and EEBus can reach your hardware. Because of that it is
+  not placed behind Umbrel's login proxy — set a strong evcc admin password when
+  you first open it.
+
+
+  Some features (dynamic tariffs, vehicle brand APIs, cloud plugins) require a
+  sponsorship token from the evcc project. See https://docs.evcc.io/en/sponsorship
+developer: evcc.io
+website: https://evcc.io
+submitter: twinkle1968
+submission: https://github.com/twinkle1968/umbrel_evcc
+repo: https://github.com/evcc-io/evcc
+support: https://github.com/evcc-io/evcc/discussions
+gallery:
+  - https://evcc.io/img/screenshots/7_large_main_energyflow_light.webp
+  - https://evcc.io/img/screenshots/6_large_total_solar_light.webp
+  - https://evcc.io/img/screenshots/8_large_sessions_light.webp
+  - https://evcc.io/img/screenshots/9_large_session_detail_light.webp
+releaseNotes: >-
+  First release of evcc for Umbrel, based on evcc 0.312.1.
+
+
+  Configuration is done entirely in the browser and stored in
+  app-data/twinkle-evcc/data/evcc.db. Full changelog for evcc itself:
+  https://github.com/evcc-io/evcc/releases
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

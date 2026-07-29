@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+  # No app_proxy here on purpose: evcc has to reach hardware on the LAN with
+  # mDNS (5353/udp), SMA Speedwire multicast (9522/udp), KEBA broadcasts
+  # (7090/udp) and EEBus (4712/tcp), none of which crosses Docker's bridge
+  # network. So evcc runs on the host network and serves its own UI on 7070,
+  # the same approach Umbrel's Home Assistant app takes.
+  # Set an admin password on first launch — there is no Umbrel login in front.
+  server:
+    image: evcc/evcc:0.312.1@sha256:380cd375dff3159b65789f97218da09a168d0a355a164e31e9e2b278261b7a9a
+    network_mode: host
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      # evcc needs the right timezone for charging plans and tariff windows.
+      # Change this to your own zone, e.g. TZ: Europe/Amsterdam
+      TZ: ${TZ:-Europe/Amsterdam}
+    volumes:
+      # Config (written by the browser UI), database, session history.
+      - ${APP_DATA_DIR}/data:/root/.evcc
+      # SMA Sunny Home Manager and EEBus derive a stable device ID from these.
+      - /etc/machine-id:/etc/machine-id:ro
+      - /var/lib/dbus/machine-id:/var/lib/dbus/machine-id:ro
+      # Optional: to configure evcc from a YAML file instead of the browser,
+      # create app-data/twinkle-evcc/evcc.yaml first, then uncomment this line.
+      # - ${APP_DATA_DIR}/evcc.yaml:/etc/evcc.yaml:ro

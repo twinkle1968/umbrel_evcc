@@ -1,5 +1,5 @@
 manifestVersion: 1
-id: umbrel_evcc
+id: twinkle-evcc
 name: evcc
 tagline: Charge your EV with your own solar power
 icon: https://raw.githubusercontent.com/evcc-io/evcc/master/assets/public/meta/android-chrome.svg
